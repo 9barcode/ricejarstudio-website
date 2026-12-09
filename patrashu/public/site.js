@@ -1,8 +1,8 @@
 const apps=[
  {name:'파슈파슈',category:'casual',tag:'MEMORY & DISCOVERY',image:'pashu.webp',text:'그림을 기억하고 달라진 다섯 곳을 찾는 관찰 게임. 아기사자 파슈의 엄마 찾기 여행을 함께해요.',policy:'/pashu-pashu/privacy'},
- {name:'포도키우기',category:'casual',tag:'DAILY GROWTH',image:'podo-planter.webp',contain:true,studio:true,text:'포도를 돌보고 화분을 꾸미며, 매일 조금씩 쌓이는 성장의 즐거움을 만나보세요.'},
- {name:'트리꾸미기',category:'casual',tag:'COZY DECORATION',image:'tree-green.webp',contain:true,studio:true,text:'장식을 모으고 트리를 꾸미는 아늑한 시간. 나만의 크리스마스 풍경을 만들어가요.'},
- {name:'카드대장간',category:'strategy',tag:'CARD COLLECTION',image:'card-forge-knight.webp',contain:true,studio:true,text:'카드를 수집하고 강화하며 나만의 컬렉션과 조합을 만들어가는 카드 게임.'},
+ {name:'포도키우기',category:'casual',tag:'DAILY GROWTH',image:'podo-planter.webp',contain:true,text:'포도를 돌보고 화분을 꾸미며, 매일 조금씩 쌓이는 성장의 즐거움을 만나보세요.'},
+ {name:'트리꾸미기',category:'casual',tag:'COZY DECORATION',image:'tree-green.webp',contain:true,text:'장식을 모으고 트리를 꾸미는 아늑한 시간. 나만의 크리스마스 풍경을 만들어가요.'},
+ {name:'카드대장간',category:'strategy',tag:'CARD COLLECTION',image:'card-forge-knight.webp',contain:true,text:'카드를 수집하고 강화하며 나만의 컬렉션과 조합을 만들어가는 카드 게임.'},
  {name:'유리 키우기',category:'story',tag:'EVERYDAY STORIES',color:'#f1dfd9',text:'일하고 배우고 사람들을 만나는 유리의 일상. 작은 선택과 엉뚱한 사건이 새로운 이야기를 만듭니다.'},
  {name:'왕왕런',category:'casual',tag:'RUN & DODGE',color:'#dce8f0',text:'장애물을 피하고 앞으로 나아가는 캐주얼 러닝 게임 프로젝트.'},
  {name:'피트크루 키우기',category:'strategy',tag:'TEAM & GROWTH',color:'#e7dfed',text:'캐릭터와 역할을 조합하며 자신만의 피트크루 팀을 키우는 게임 프로젝트.'},
@@ -13,7 +13,6 @@ function show(app){
  document.querySelector('#detail-category').textContent=app.tag;
  document.querySelector('#detail-title').textContent=app.name;
  document.querySelector('#detail-description').textContent=app.text;
- document.querySelector('#detail-owner').textContent=app.studio?'쌀독탈출 · Rice Jar Studio 공동 프로젝트':'Patrashu 제작 프로젝트';
  const links=document.querySelector('#detail-links');links.replaceChildren();
  for(const [label,url] of [['이 앱 문의하기','mailto:tarot1124@gmail.com?subject='+encodeURIComponent(app.name+' 문의')],...(app.policy?[['개인정보처리방침',app.policy]]:[])]){const a=document.createElement('a');a.textContent=label;a.href=url;a.className='button';links.append(a);}
  dialog.showModal();
