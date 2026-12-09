@@ -1,12 +1,12 @@
 # Patrashu official site
 
 Target hostname: patrashu.fyi. Separate Worker `patrashu-official`.
-The existing Rice Jar Studio homepage in ../public is not replaced.
+This Worker serves only the Patrashu site in this directory.
 
 Source: public/. Buildless, no external font/CDN/analytics dependencies.
-Catalog: public/site.js. Do not label a project as released or add a store link
-without checking its actual listing. The first catalog uses eight projects
-confirmed in the user's project history; additional apps can be added here.
+The user's only app is Pashu Pashu. Do not add other projects or studio
+introductions. The homepage is static and requires no JavaScript. Do not add
+a Google Play download link until the actual listing has been verified.
 
 Public policy path: /pashu-pashu/privacy/ (copied from the app repository's
 src/privacy-policy.html; keep both copies in sync when data handling changes).
