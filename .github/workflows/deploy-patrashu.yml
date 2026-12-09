@@ -1,0 +1,37 @@
+name: Deploy Patrashu official site
+on:
+  push:
+    branches: [main]
+    paths: ['patrashu/**', '.github/workflows/deploy-patrashu.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: patrashu-official-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check deployment credentials
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CF_TOKEN" ] || [ -z "$CF_ACCOUNT" ]; then
+            echo '::error::Cloudflare Actions secrets are required. No website was deployed.'
+            exit 1
+          fi
+      - name: Check required pages
+        run: |
+          test -f patrashu/public/index.html
+          test -f patrashu/public/pashu-pashu/privacy/index.html
+          test -f patrashu/public/site-privacy/index.html
+      - uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config patrashu/wrangler.jsonc
+          wranglerVersion: '4'
