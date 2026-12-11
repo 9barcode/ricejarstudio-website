@@ -9,7 +9,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Check deployment credentials
@@ -21,8 +21,26 @@ jobs:
             echo '::error::Cloudflare Actions secrets are required. No website was deployed.'
             exit 1
           fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build browser demo
+        working-directory: patrashu/game-source
+        env:
+          VITE_RANKING_API: ''
+          VITE_COMMERCE_API: ''
+          VITE_ADMOB_REWARD_ID: ''
+          VITE_ADS_AUDIENCE: ''
+        run: |
+          npm ci --omit=dev --no-audit --no-fund
+          npm run build -- --base=/play/
+          mkdir -p ../public/play
+          cp -R dist/. ../public/play/
+          cp SNAPSHOT.json ../public/play/version.json
       - name: Check required pages
         run: |
+          test -f patrashu/public/play/index.html
+          test -f patrashu/public/play/version.json
           test -f patrashu/public/index.html
           test -f patrashu/public/pashu-pashu/privacy/index.html
           test -f patrashu/public/site-privacy/index.html

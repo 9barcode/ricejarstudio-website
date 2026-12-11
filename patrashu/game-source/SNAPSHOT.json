@@ -1,0 +1,8 @@
+{
+  "repository": "9barcode/pashu-pashu",
+  "commit": "f0882af98df453097012e8cc7f270bf005be8be1",
+  "base": "/play/",
+  "mode": "browser-demo",
+  "billing": false,
+  "ads": false
+}

@@ -1,0 +1,35 @@
+{
+  "name": "pashu-pashu",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "build:toss": "vite build && ait build",
+    "prebuild": "node scripts/prepare-privacy.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "typecheck:worker": "tsc --noEmit --target ES2022 --module ESNext --moduleResolution bundler --lib ES2022 --types @cloudflare/workers-types --skipLibCheck worker/index.ts worker/commerce.ts worker/stages.ts",
+    "test:browser": "node tests/browser-smoke.mjs",
+    "typecheck:commerce": "tsc --allowJs --checkJs --noEmit --strict false --target ES2022 --module ESNext --moduleResolution bundler --lib ES2022,DOM --types vite/client --skipLibCheck src/commerce.js"
+  },
+  "dependencies": {
+    "@apps-in-toss/web-framework": "3.11.0",
+    "@capacitor-community/admob": "8.5.1",
+    "@capacitor/android": "8.6.3",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.6.3",
+    "@capgo/native-purchases": "8.11.2",
+    "vite": "6.4.6"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.3",
+    "@cloudflare/workers-types": "5.20261208.1",
+    "esbuild": "0.28.2",
+    "jsdom": "31.0.1",
+    "playwright-core": "1.65.2",
+    "sharp": "0.35.6",
+    "typescript": "7.0.2"
+  }
+}
