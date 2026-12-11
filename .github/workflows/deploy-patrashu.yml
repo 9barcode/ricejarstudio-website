@@ -1,8 +1,5 @@
 name: Deploy Patrashu official site
 on:
-  push:
-    branches: [main]
-    paths: ['patrashu/**', '.github/workflows/deploy-patrashu.yml']
   workflow_dispatch:
 permissions:
   contents: read
